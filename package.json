@@ -1,0 +1,30 @@
+{
+  "name": "whatsapp-bot-ia",
+  "version": "1.0.0",
+  "description": "Bot de WhatsApp que responde mensajes con IA (Claude)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomasuboca111-creator/Whatssapp222111.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/tomasuboca111-creator/Whatssapp222111/issues"
+  },
+  "homepage": "https://github.com/tomasuboca111-creator/Whatssapp222111#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@whiskeysockets/baileys": "^7.0.2",
+    "dotenv": "^18.0.10",
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
