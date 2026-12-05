@@ -10,6 +10,10 @@ const SYSTEM_PROMPT =
     "Respondé de forma breve, clara y natural, como en un chat. " +
     "No uses Markdown complejo: WhatsApp solo admite *negrita*, _cursiva_ y ~tachado~.";
 
+const GROUP_NOTE =
+  "\n\nEstás en un grupo de WhatsApp. Cada mensaje empieza con el nombre de quien lo escribió entre corchetes, " +
+  "por ejemplo \"[Ana]: hola\". Respondé a esa persona (podés nombrarla) y no repitas los corchetes en tu respuesta.";
+
 // Historial por chat: Map<jid, Array<{role, content}>>
 const histories = new Map();
 
@@ -31,7 +35,7 @@ export async function askAI(chatId, userText) {
     const response = await client.beta.messages.create({
       model: MODEL,
       max_tokens: 4000,
-      system: SYSTEM_PROMPT,
+      system: chatId.endsWith("@g.us") ? SYSTEM_PROMPT + GROUP_NOTE : SYSTEM_PROMPT,
       output_config: { effort: "low" }, // chat: respuestas rápidas
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default", // si el modelo rechaza, la API reintenta con un modelo de respaldo
